@@ -67,7 +67,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Rosario:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 <script>(function(d){d.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!window.__animLista)d.classList.remove('js-anim')},4000)}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=29">
+<link rel="stylesheet" href="assets/css/styles.css?v=30">
 </head>
 <body>
 
@@ -185,7 +185,7 @@
 
 <main id="contenido">
 
-<section id="inicio" class="hero sobre-oscuro">
+<section id="inicio" class="hero sobre-oscuro" data-seccion="inicio">
   <div class="hero-media" data-parallax="0.16">
     <picture>
       <source media="(max-width: 700px)" srcset="assets/img/fotos/monumento-bandera-amanecer-960.jpg">
@@ -221,7 +221,7 @@
   <p class="foto-pie foto-pie--vertical">Monumento Nacional a la Bandera, Rosario</p>
 </section>
 
-<section id="estudio" class="section estudio">
+<section id="estudio" class="section estudio" data-seccion="estudio">
   <div class="wrap estudio-grid">
     <div class="estudio-fotos">
       <figure class="foto foto--historica" data-reveal="wipe">
@@ -264,7 +264,7 @@
   </div>
 </section>
 
-<section class="credo sobre-oscuro">
+<section class="credo sobre-oscuro" data-seccion="cita">
   <div class="banda-media" data-parallax="0.12">
     <img src="assets/img/fotos/la-justicia-facultad-derecho.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async">
   </div>
@@ -280,7 +280,7 @@
   <p class="foto-pie">La Justicia, en el frente de la Facultad de Derecho de la UNR.</p>
 </section>
 
-<section id="areas" class="areas sobre-oscuro">
+<section id="areas" class="areas sobre-oscuro" data-seccion="areas">
   <div class="banda-media banda-media--fija">
     <img src="assets/img/fotos/bolsa-comercio-arcos.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async">
   </div>
@@ -358,7 +358,7 @@
   </div>
 </section>
 
-<section class="section porque">
+<section class="section porque" data-seccion="como-trabaja">
   <div class="wrap porque-grid">
     <figure class="foto foto--alta" data-reveal="wipe">
       <img src="assets/img/fotos/facultad-derecho-rosario.jpg" alt="Edificio histórico de dos plantas con torre, sobre una esquina arbolada de Rosario" width="1280" height="853" loading="lazy" decoding="async">
@@ -388,7 +388,7 @@
   </div>
 </section>
 
-<section id="equipo" class="section equipo">
+<section id="equipo" class="section equipo" data-seccion="equipo">
   <div class="wrap">
     <div class="equipo-cabecera">
       <h2 class="titulo" data-reveal>Nuestro equipo de especialistas</h2>
@@ -414,7 +414,7 @@
   </div>
 </section>
 
-<section id="testimonios" class="section resenas sobre-oscuro">
+<section id="testimonios" class="section resenas sobre-oscuro" data-seccion="resenas">
   <div class="wrap resenas-grid">
     <div class="resenas-resumen">
       <h2 class="titulo" data-reveal>Lo que dicen quienes ya confiaron en nosotros</h2>
@@ -483,7 +483,7 @@
   </div>
 </section>
 
-<section class="section proceso">
+<section class="section proceso" data-seccion="proceso">
   <div class="wrap">
     <div class="proceso-intro">
       <h2 class="titulo" data-reveal>El recorrido de una consulta</h2>
@@ -510,7 +510,7 @@
   </div>
 </section>
 
-<section class="section faq">
+<section class="section faq" data-seccion="preguntas">
   <div class="wrap lado">
     <div class="faq-intro">
       <h2 class="titulo" data-reveal>Preguntas frecuentes</h2>
@@ -566,7 +566,7 @@
   </div>
 </section>
 
-<section id="contacto" class="contacto">
+<section id="contacto" class="contacto" data-seccion="contacto">
   <div class="contacto-banda sobre-oscuro">
     <div class="banda-media" data-parallax="0.12">
       <img src="assets/img/fotos/rosario-ocaso-parana.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async">
@@ -603,8 +603,12 @@
         </div>
       </dl>
 
-      <div class="map-frame">
-        <iframe title="Mapa: Rodríguez 1640, Rosario" src="https://maps.google.com/maps?q=Rodr%C3%ADguez%201640%2C%20Rosario%2C%20Santa%20Fe%2C%20Argentina&z=16&output=embed" loading="lazy"></iframe>
+      <div class="map-frame" id="mapa" data-titulo="Mapa: Rodríguez 1640, Rosario" data-src="https://maps.google.com/maps?q=Rodr%C3%ADguez%201640%2C%20Rosario%2C%20Santa%20Fe%2C%20Argentina&z=16&output=embed">
+        <div class="mapa-aviso">
+          <p>El mapa es de Google y usa sus cookies.</p>
+          <button type="button" class="btn btn-oscuro btn-sm" id="mapaCargar">Ver el mapa</button>
+          <a class="mas" href="https://www.google.com/maps/search/?api=1&query=Rodr%C3%ADguez%201640%2C%20Rosario%2C%20Santa%20Fe%2C%20Argentina" target="_blank" rel="noopener">Abrir en Google Maps <svg aria-hidden="true"><use href="#icon-flecha"/></svg></a>
+        </div>
       </div>
     </div>
 
@@ -650,7 +654,7 @@
           <textarea name="mensaje" rows="5"></textarea>
         </label>
         <button type="submit" class="btn btn-submit">Enviar consulta</button>
-        <p class="form-note">La información enviada se trata de manera confidencial y no genera relación profesional hasta la aceptación del caso por parte del estudio.</p>
+        <p class="form-note">La información enviada se trata de manera confidencial y no genera relación profesional hasta la aceptación del caso por parte del estudio. Cómo tratamos sus datos: <a href="privacidad.html">política de privacidad</a>.</p>
       </form>
     </div>
   </div>
@@ -697,7 +701,11 @@
     </div>
     <div class="footer-bottom">
       <span>© <span id="year"></span> Puccinelli Abogados</span>
-      <a href="creditos.html">Créditos fotográficos</a>
+      <span class="footer-legales">
+        <a href="privacidad.html">Política de privacidad y cookies</a>
+        <button type="button" class="enlace-boton" data-abrir-cookies>Preferencias de cookies</button>
+        <a href="creditos.html">Créditos fotográficos</a>
+      </span>
     </div>
   </div>
 </footer>
@@ -706,6 +714,7 @@
   <svg class="icon-wa" aria-hidden="true"><use href="#icon-wa"/></svg>
 </a>
 
-<script src="assets/js/main.js?v=29"></script>
+<script src="assets/js/main.js?v=30"></script>
+<script src="assets/js/medicion.js?v=30"></script>
 </body>
 </html>
