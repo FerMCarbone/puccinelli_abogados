@@ -114,11 +114,13 @@ if (contactForm) {
         contactForm.hidden = true;
         formSent.hidden = false;
         formSent.focus();
+        document.dispatchEvent(new CustomEvent('consulta:enviada'));
       } else {
         throw new Error(result.message || 'Error al enviar');
       }
     } catch (err) {
       formError.hidden = false;
+      document.dispatchEvent(new CustomEvent('consulta:error'));
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
