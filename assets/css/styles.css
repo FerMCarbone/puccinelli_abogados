@@ -1275,6 +1275,10 @@ html.intro:not(.intro-lista) .hero-sub,
 html.intro:not(.intro-lista) .hero-cta,
 html.intro:not(.intro-lista) .hero-pie { animation: none; }
 
+/* Si la página se cargó sin estar a la vista (Chrome la precarga al escribir la dirección, o quedó
+   en una pestaña de fondo), la intro espera quieta y arranca recién cuando se ve. */
+html.intro-espera .intro-logo * { animation-play-state: paused; }
+
 /* 1. El libro, solo y grande: las columnas se levantan y las páginas se abren desde el lomo */
 .intro-libro { transform-origin: 371px 87px; animation: intro-asentar 0.62s var(--suave) 1.28s both; }
 .intro-col { transform-box: fill-box; transform-origin: 50% 100%; animation: intro-crecer 0.5s var(--suave) both; }
