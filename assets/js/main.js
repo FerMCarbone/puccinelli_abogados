@@ -393,12 +393,17 @@ if (introLogo && root.classList.contains('intro') && !root.classList.contains('i
 
   /* El reloj es el de la propia animación: empieza cuando la hoja de estilos ya se aplicó,
      así una conexión lenta no acorta la intro. */
-  const libro = introLogo.querySelector('.intro-libro');
-  const animacion = libro && libro.getAnimations ? libro.getAnimations()[0] : null;
-  let transcurrido = 0;
-  if (animacion && typeof animacion.currentTime === 'number') transcurrido = animacion.currentTime;
-  else if (window.__introT0) transcurrido = performance.now() - window.__introT0;
-  setTimeout(acoplar, Math.max(0, ESPERA_MS - transcurrido));
+  const programar = () => {
+    const libro = introLogo.querySelector('.intro-libro');
+    const animacion = libro && libro.getAnimations ? libro.getAnimations()[0] : null;
+    let transcurrido = 0;
+    if (animacion && typeof animacion.currentTime === 'number') transcurrido = animacion.currentTime;
+    else if (window.__introT0) transcurrido = performance.now() - window.__introT0;
+    setTimeout(acoplar, Math.max(0, ESPERA_MS - transcurrido));
+  };
+  /* Si la página se cargó sin estar a la vista, el <head> avisa cuando la intro arranca. */
+  if (root.classList.contains('intro-espera')) document.addEventListener('intro:inicio', programar, { once: true });
+  else programar();
   /* Un cambio de tamaño no corta la intro: en celulares (y en el modo móvil de las herramientas
      de desarrollo) el navegador redimensiona la ventana apenas carga. El destino se mide recién
      al acoplar; solo si el tamaño cambia en pleno viaje se termina en el acto. */
