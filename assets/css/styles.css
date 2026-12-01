@@ -1243,7 +1243,7 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .legal-lista dd { color: var(--texto-suave); }
 .legal-leyenda { margin-top: 1.4em; padding: 20px 24px; background: var(--niebla); border-left: 3px solid var(--oro); font-size: 1rem; line-height: 1.6; }
 
-/* Intro del logo: solo en la portada y solo la primera vez (lo decide el script del <head>).
+/* Intro del logo: solo en la portada, cada vez que se abre o se recarga (lo decide el script del <head>).
    La portada queda pintada debajo; si algo falla, la capa se quita sola. */
 .intro-capa { display: none; }
 html.intro .intro-capa {
