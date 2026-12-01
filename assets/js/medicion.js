@@ -247,7 +247,13 @@
     aplicar(eleccion);
   } else {
     eleccionPendiente = true;
-    mostrarAviso(false);
+    /* Si la portada está mostrando la intro del logo, el aviso espera a que termine. */
+    const clases = document.documentElement.classList;
+    if (clases.contains('intro') && !clases.contains('intro-fin')) {
+      document.addEventListener('intro:fin', () => mostrarAviso(false), { once: true });
+    } else {
+      mostrarAviso(false);
+    }
   }
   observarSecciones();
 })();
