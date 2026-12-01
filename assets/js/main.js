@@ -399,7 +399,12 @@ if (introLogo && root.classList.contains('intro') && !root.classList.contains('i
   if (animacion && typeof animacion.currentTime === 'number') transcurrido = animacion.currentTime;
   else if (window.__introT0) transcurrido = performance.now() - window.__introT0;
   setTimeout(acoplar, Math.max(0, ESPERA_MS - transcurrido));
-  window.addEventListener('resize', salir, { once: true });
+  /* Un cambio de tamaño no corta la intro: en celulares (y en el modo móvil de las herramientas
+     de desarrollo) el navegador redimensiona la ventana apenas carga. El destino se mide recién
+     al acoplar; solo si el tamaño cambia en pleno viaje se termina en el acto. */
+  window.addEventListener('resize', () => {
+    if (root.classList.contains('intro-acoplar')) terminar();
+  });
 }
 
 window.addEventListener('scroll', pedirCuadro, { passive: true });
