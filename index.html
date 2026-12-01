@@ -66,10 +66,44 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Rosario:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-<script>(function(d){d.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!window.__animLista)d.classList.remove('js-anim')},4000)}})(document.documentElement)</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=30">
+<script>(function(d){d.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!window.__animLista)d.classList.remove('js-anim')},4000)}})(document.documentElement);['pagereveal','pageswap'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}})})</script>
+<script>(function(d){try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(d.classList.contains('js-anim')&&!location.hash&&document.visibilityState==='visible'&&!document.prerendering&&(!n||n.type==='navigate')&&localStorage.getItem('pa-intro')===null){localStorage.setItem('pa-intro','1');var fin=function(){if(d.classList.contains('intro-fin'))return;d.classList.add('intro-lista','intro-fin');document.dispatchEvent(new CustomEvent('intro:fin'))};window.__introFin=fin;['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,function(){window.__introSaltar?window.__introSaltar():fin()},{once:true,passive:true})});var arrancar=function(){window.__introT0=performance.now();setTimeout(fin,4500)};window.requestAnimationFrame?requestAnimationFrame(arrancar):arrancar();setTimeout(fin,12000);addEventListener('pageshow',function(e){if(e.persisted)fin()});addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()});d.classList.add('intro')}}catch(e){}})(document.documentElement)</script>
+<style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<link rel="stylesheet" href="assets/css/styles.css?v=32">
 </head>
 <body>
+
+<div class="intro-capa" id="intro" aria-hidden="true">
+  <svg class="intro-logo" id="introLogo" viewBox="0 0 700 408" focusable="false">
+    <defs>
+      <linearGradient id="introCruz" gradientUnits="userSpaceOnUse" x1="324.68" y1="0" x2="376.82" y2="0"><stop offset="0" stop-color="#bc9772"/><stop offset="1" stop-color="#ab5442"/></linearGradient>
+      <clipPath id="introNombre"><rect x="0" y="208" width="700" height="80"/></clipPath>
+      <clipPath id="introAbogados"><rect x="0" y="368" width="700" height="40"/></clipPath>
+    </defs>
+    <g class="intro-libro">
+        <rect class="intro-col" x="242.83" y="4.88" width="14.76" height="163.96" fill="#c0a37d"/>
+        <rect class="intro-col" x="269.05" y="4.85" width="13.68" height="164.03" fill="#c1a47d"/>
+        <rect class="intro-col" x="293.97" y="4.88" width="13.33" height="164" fill="#bfa37d"/>
+      <g class="intro-hojas">
+        <path fill="#bd9f78" d="M356.51 20.5L358.5 20.1L361.5 19.92L371.5 19.62L372.5 19.67L373.07 20.5L371.8 23.5L371.19 24.5L369.79 28.5L368.17 31.5L365.07 38.5L364.8 39.5L364.12 40.5L363.87 41.5L363.2 42.5L362.94 43.5L360.12 49.5L359.89 50.5L359.28 51.5L358.58 53.5L354.31 62.5L351.85 68.5L350.31 71.5L345.89 82.5L345.33 83.5L343.78 87.5L343.15 88.5L341.73 92.5L341.17 93.5L339.73 97.5L339.19 98.5L337.82 102.5L337.28 103.5L335.67 108.5L335.12 109.5L333.21 114.5L330.75 122.5L330.24 123.5L329.74 125.5L329.24 126.5L328.82 128.5L328.24 129.5L327.81 131.5L327.04 133.5L326.64 135.5L326.19 136.5L324.14 143.5L323.78 145.5L323.02 147.5L322.88 148.5L322.07 150.5L321.67 153.5L321.27 154.5L320.92 156.5L320.19 158.5L319.83 160.5L319.34 161.5L318.67 165.5L317.87 167.5L317.5 167.84L317.18 167.5L317.06 165.5L317.08 32.5L317.26 31.5L319.5 30.09L323.5 28.38L325.5 27.77L326.5 27.2L336.5 24.09L338.5 23.71L339.5 23.3L342.5 22.76L343.5 22.34L347.5 21.8L350.5 21.09Z"/>
+        <g class="intro-giro intro-giro--2">
+          <path fill="#b99c74" d="M384.09 52.5L391.5 52.04L399.5 52.06L405.5 52.4L409.5 52.94L415.5 53.28L417.5 53.8L421.5 54.38L423.5 54.93L424.06 55.5L422.14 57.5L417.5 61.31L412.5 65.76L410.5 67.27L401.5 75.19L388.5 87.07L370.5 104.87L364.3 111.5L358.17 118.5L348.39 130.5L344.81 135.5L342.36 138.5L336.87 146.5L335.31 148.5L334.8 149.5L330.4 155.5L329.11 157.5L328.67 158.5L324.04 165.5L323.5 166.23L322.5 166.63L322.37 166.5L323.2 163.5L323.75 162.5L324.15 160.5L325.15 157.5L325.75 156.5L326.21 154.5L326.76 153.5L327.21 151.5L328.22 148.5L329.89 144.5L330.12 143.5L330.66 142.5L331.2 140.5L331.78 139.5L334.32 132.5L335.76 129.5L336.34 127.5L339.84 119.5L342.19 113.5L342.83 112.5L344.1 109.5L346.63 104.5L347.3 102.5L348.85 99.5L349.15 98.5L349.88 97.5L350.22 96.5L352.79 91.5L355.08 86.5L356.82 83.5L357.16 82.5L357.85 81.5L358.15 80.5L359.88 77.5L362.38 72.5L365.76 66.5L366.15 65.5L366.88 64.5L368.3 61.5L370.76 57.5L371.13 56.5L372.32 54.5L373.5 53.71L378.5 52.94L381.5 52.91Z"/>
+          <g class="intro-giro intro-giro--3">
+            <path fill="#b89971" d="M404.09 89.5L404.5 89.19L406.5 89.16L410.5 89.43L414.5 90.03L416.5 90.07L420.5 90.9L425.5 91.39L426.5 91.77L430.5 92.33L431.5 92.78L432.5 92.87L437.5 94.12L439.5 94.86L442.5 95.37L451.5 98.32L452.5 98.84L453.5 98.92L454.07 99.5L453.5 100.16L449.5 101.81L444.5 103.43L443.5 103.95L442.5 104.15L436.5 106.69L431.5 108.33L423.5 111.73L421.5 112.38L409.5 117.73L405.5 119.27L390.5 126.41L379.5 132.1L371.66 136.5L366.5 139.75L360.5 143.2L358.5 144.71L348.5 151.22L336.5 160.1L328.5 166.54L327.5 167.03L327 166.5L328.22 164.5L337.33 152.5L340.75 148.5L342.19 146.5L349.05 138.5L357.47 129.5L367.63 119.5L377.5 110.35L389.5 100.36L401.5 91.23L402.5 90.71Z"/>
+            <g class="intro-giro intro-giro--4">
+              <path fill="#b7986f" d="M423.96 121.5L424.5 121.22L426.5 121.14L427.5 121.67L429.5 122.17L438.5 125.19L439.5 125.73L443.5 127.16L444.5 127.71L450.5 130.09L463.5 136.43L475.5 143.25L490.5 153.17L498.5 159.13L498.89 159.5L498.5 160.42L496.5 160.03L494.5 160.04L490.5 159.58L489.5 159.27L486.5 158.93L482.5 158.78L480.5 158.28L473.5 157.88L470.5 157.37L465.5 157.33L461.5 156.99L446.5 156.73L436.5 156.79L424.5 157.34L419.5 157.37L416.5 157.85L408.5 158.24L405.5 158.82L402.5 158.83L393.5 160.01L390.5 160.07L386.5 160.83L379.5 161.35L377.5 161.9L373.5 162.31L372.5 162.68L360.5 164.15L357.5 164.81L355.5 164.92L350.5 165.8L346.5 166.15L344.5 166.73L341.5 167.09L337.5 167.93L333.5 168.32L331.5 168.87L328.5 169.1L327.5 168.74L327.32 168.5L327.5 168.26L328.5 167.91L329.5 167.01L331.5 165.82L333.5 164.2L334.5 163.79L336.5 162.25L350.5 153.21L351.5 152.79L358.5 148.47L362.5 146.23L367.5 143.8L372.5 141.09L377.5 138.86L378.5 138.22L379.5 137.94L383.5 136L392.5 132.18L396.5 130.83L397.5 130.3L405.5 127.23L416.5 123.87L417.5 123.36Z"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+    <image class="intro-nombre" href="assets/img/logo-dark.png" width="700" height="408" clip-path="url(#introNombre)"/>
+    <rect class="intro-filete intro-filete--izq" x="4.53" y="332.75" width="278.16" height="2.59" fill="#c7ab87"/>
+    <rect class="intro-filete intro-filete--der" x="412.56" y="332.74" width="283.21" height="2.62" fill="#c6aa87"/>
+    <path class="intro-cruz" fill="url(#introCruz)" d="M352.06 305.5L353.5 305.66L354.09 306.5L354.15 327.5L354.5 327.84L355.5 327.98L375.5 327.98L376.5 328.23L376.75 328.5L376.82 333.5L376.5 334.27L375.5 334.79L355.5 334.75L354.5 334.98L354.11 335.5L354.06 356.5L353.5 357.08L347.5 357.07L346.98 356.5L346.95 336.5L346.88 335.5L346.5 335.01L345.5 334.78L343.5 334.71L325.5 334.77L325.07 334.5L324.68 333.5L324.71 328.5L325.5 327.98L346.5 327.89L346.88 327.5L346.97 326.5L346.92 306.5L347.5 305.65Z"/>
+    <image class="intro-abogados" href="assets/img/logo-dark.png" width="700" height="408" clip-path="url(#introAbogados)"/>
+  </svg>
+</div>
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="icon-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.83L2 22l5.44-1.42a9.87 9.87 0 0 0 4.6 1.15h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.12.11-1.8-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.02-2.41.26-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .9 2.14.07.14.12.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.29-.13.57.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.63-.14.26.1 1.63.77 1.91.91.29.14.48.21.55.33.07.12.07.68-.17 1.36Z"/></symbol>
@@ -134,7 +168,7 @@
     <div class="header-actions">
       <a href="https://wa.me/5493415000423" target="_blank" rel="noopener" class="btn btn-accent btn-sm">
         <svg class="icon-wa" aria-hidden="true"><use href="#icon-wa"/></svg>
-        WhatsApp
+        <span class="btn-etiqueta">WhatsApp</span>
       </a>
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navMobile">
         <span></span><span></span><span></span>
@@ -194,7 +228,7 @@
   </div>
 
   <div class="wrap hero-inner">
-    <h1 class="hero-title"><span class="linea"><span>Más de 30 años</span></span> <span class="linea"><span>resolviendo casos</span></span> <span class="linea"><span>en Rosario.</span></span></h1>
+    <h1 class="hero-title"><span class="linea"><span>Más de 30 años</span></span> <span class="linea"><span>resolviendo casos</span></span> <span class="linea"><span>en Rosario</span></span></h1>
     <p class="hero-sub">Un equipo de especialistas en distintas áreas del derecho. Atención profesional en Rodríguez 1640, Rosario, Santa Fe.</p>
     <div class="hero-cta">
       <a href="https://wa.me/5493415000423" target="_blank" rel="noopener" class="btn btn-accent">
@@ -277,7 +311,7 @@
       <p class="credo-cierra">pero principalmente, aquél a quien puede acudir para confiarle sus problemas para que lo asista y defienda sin temor a ser juzgado.”</p>
     </blockquote>
   </div>
-  <p class="foto-pie">La Justicia, en el frente de la Facultad de Derecho de la UNR.</p>
+  <p class="foto-pie">La Justicia, en el frente de la Facultad de Derecho de la UNR</p>
 </section>
 
 <section id="areas" class="areas sobre-oscuro" data-seccion="areas">
@@ -354,7 +388,7 @@
         </a>
       </li>
     </ul>
-    <p class="foto-pie foto-pie--enlinea">Interior de la Bolsa de Comercio de Rosario.</p>
+    <p class="foto-pie foto-pie--enlinea">Interior de la Bolsa de Comercio de Rosario</p>
   </div>
 </section>
 
@@ -362,7 +396,7 @@
   <div class="wrap porque-grid">
     <figure class="foto foto--alta" data-reveal="wipe">
       <img src="assets/img/fotos/facultad-derecho-rosario.jpg" alt="Edificio histórico de dos plantas con torre, sobre una esquina arbolada de Rosario" width="1280" height="853" loading="lazy" decoding="async">
-      <figcaption>Ex Palacio de Justicia, hoy Facultad de Derecho de la UNR.</figcaption>
+      <figcaption>Ex Palacio de Justicia, hoy Facultad de Derecho de la UNR</figcaption>
     </figure>
     <div class="porque-texto">
       <h2 class="titulo" data-reveal>Cómo trabaja el estudio, en concreto</h2>
@@ -514,7 +548,7 @@
   <div class="wrap lado">
     <div class="faq-intro">
       <h2 class="titulo" data-reveal>Preguntas frecuentes</h2>
-      <p class="texto-suave" data-reveal style="--i:1">Antes del primer contacto.</p>
+      <p class="texto-suave" data-reveal style="--i:1">Antes del primer contacto</p>
     </div>
     <div class="faq-list" id="faqList">
       <div class="faq-item open">
@@ -579,7 +613,7 @@
         Escribir por WhatsApp
       </a>
     </div>
-    <p class="foto-pie">Rosario desde el río Paraná.</p>
+    <p class="foto-pie">Rosario desde el río Paraná</p>
   </div>
 
   <div class="wrap contacto-grid">
@@ -714,7 +748,7 @@
   <svg class="icon-wa" aria-hidden="true"><use href="#icon-wa"/></svg>
 </a>
 
-<script src="assets/js/main.js?v=30"></script>
-<script src="assets/js/medicion.js?v=30"></script>
+<script src="assets/js/main.js?v=32"></script>
+<script src="assets/js/medicion.js?v=32"></script>
 </body>
 </html>

@@ -353,6 +353,55 @@ function pedirCuadro() {
   requestAnimationFrame(alDesplazar);
 }
 
+/* Intro del logo (solo portada, primera visita). El script del <head> decide si corre y
+   cómo termina; acá solo se resuelve el viaje del logo grande hasta su lugar en el encabezado. */
+const introLogo = document.getElementById('introLogo');
+if (introLogo && root.classList.contains('intro') && !root.classList.contains('intro-fin')) {
+  const destino = document.querySelector('.site-header .logo-img');
+  const ESPERA_MS = 2450;
+  let cerrando = false;
+
+  const terminar = () => window.__introFin();
+
+  /* Salida sin viaje: un fundido corto. Se usa al saltar la intro o si el destino ya no es fiable. */
+  const salir = () => {
+    if (cerrando) return;
+    cerrando = true;
+    root.classList.add('intro-lista', 'intro-saliendo');
+    setTimeout(terminar, 320);
+  };
+  window.__introSaltar = salir;
+
+  const acoplar = () => {
+    if (cerrando || root.classList.contains('intro-fin')) return;
+    const desde = introLogo.getBoundingClientRect();
+    const hasta = destino ? destino.getBoundingClientRect() : null;
+    if (!hasta || !hasta.width || !desde.width || window.scrollY > 0 || header.classList.contains('fijo')) {
+      salir();
+      return;
+    }
+    cerrando = true;
+    const dx = (hasta.left + hasta.width / 2) - (desde.left + desde.width / 2);
+    const dy = (hasta.top + hasta.height / 2) - (desde.top + desde.height / 2);
+    introLogo.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${(hasta.width / desde.width).toFixed(4)})`;
+    root.classList.add('intro-lista', 'intro-acoplar');
+    introLogo.addEventListener('transitionend', (e) => {
+      if (e.target === introLogo && e.propertyName === 'transform') terminar();
+    });
+    setTimeout(terminar, 900);
+  };
+
+  /* El reloj es el de la propia animación: empieza cuando la hoja de estilos ya se aplicó,
+     así una conexión lenta no acorta la intro. */
+  const libro = introLogo.querySelector('.intro-libro');
+  const animacion = libro && libro.getAnimations ? libro.getAnimations()[0] : null;
+  let transcurrido = 0;
+  if (animacion && typeof animacion.currentTime === 'number') transcurrido = animacion.currentTime;
+  else if (window.__introT0) transcurrido = performance.now() - window.__introT0;
+  setTimeout(acoplar, Math.max(0, ESPERA_MS - transcurrido));
+  window.addEventListener('resize', salir, { once: true });
+}
+
 window.addEventListener('scroll', pedirCuadro, { passive: true });
 window.addEventListener('resize', pedirCuadro);
 alDesplazar();

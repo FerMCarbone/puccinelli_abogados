@@ -28,7 +28,7 @@
   --f-texto: "Rosario", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --topbar-h: 38px;
-  --header-h: 96px;
+  --header-h: 128px;
   --header-total: calc(var(--topbar-h) + var(--header-h));
   --maxw: 1240px;
   --margen: clamp(20px, 4vw, 44px);
@@ -57,6 +57,9 @@ body {
   overflow-x: hidden;
   overflow-x: clip;
 }
+
+::selection { background: var(--oro); color: var(--tinta); }
+:root { accent-color: var(--bronce); }
 
 h1, h2, h3 {
   margin: 0;
@@ -148,8 +151,9 @@ input, textarea, select, button { font: inherit; color: inherit; }
   letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
 }
+.btn:active { transform: translateY(1px) scale(0.985); }
 .btn-accent { background: var(--oro); color: var(--tinta); }
 .btn-accent:hover { background: var(--lino); }
 .btn-borde { background: transparent; border-color: rgba(248, 245, 238, 0.55); color: var(--claro); }
@@ -272,8 +276,8 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   gap: 24px;
   transition: height 0.35s var(--suave);
 }
-.logo { display: flex; align-items: center; }
-.logo-img { height: 76px; width: auto; transition: height 0.35s var(--suave); }
+.logo { display: flex; align-items: center; flex: none; }
+.logo-img { height: 112px; width: auto; flex: none; transition: height 0.35s var(--suave); }
 .site-header.fijo .header-inner { height: 80px; }
 .site-header.fijo .logo-img { height: 62px; }
 
@@ -387,12 +391,13 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .nav-mobile {
   display: none;
   flex-direction: column;
-  max-height: calc(100vh - 80px);
-  max-height: calc(100dvh - 80px);
+  max-height: calc(100vh - var(--header-total));
+  max-height: calc(100dvh - var(--header-total));
   overflow-y: auto;
   padding: 8px var(--margen) 24px;
   border-top: 1px solid var(--linea-oscura);
 }
+.site-header.fijo .nav-mobile { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); }
 .nav-mobile.open { display: flex; }
 .nav-mobile > a,
 .nav-mobile .nav-toggle {
@@ -616,7 +621,10 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   background: rgba(12, 23, 48, 0.3);
   color: inherit;
   text-decoration: none;
-  transition: color 0.35s ease;
+  transition: color 0.35s ease, opacity 0.35s ease;
+}
+@media (hover: hover) {
+  .areas-grid:has(a:hover) a:not(:hover) { opacity: 0.5; }
 }
 .areas-grid a::before {
   content: "";
@@ -713,7 +721,12 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 12%;
-  transition: transform 0.9s var(--suave);
+  transition: transform 0.9s var(--suave), filter 0.6s ease;
+}
+@media (hover: hover) {
+  .team-foto img { filter: saturate(0.62) contrast(1.04); }
+  .team-member:hover .team-foto img,
+  .team-member:target .team-foto img { filter: none; }
 }
 .team-foto::after {
   content: "";
@@ -885,6 +898,7 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 
 /* Preguntas frecuentes */
 .faq { background: var(--niebla); }
+.faq-intro { position: sticky; top: 124px; }
 .faq-intro .texto-suave { margin-top: 16px; }
 .faq-list { border-bottom: 1px solid var(--linea); }
 .faq-item { border-top: 1px solid var(--linea); }
@@ -1002,17 +1016,20 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .contact-form textarea {
   width: 100%;
   padding: 14px 15px;
-  background: var(--papel);
+  background: linear-gradient(var(--oro), var(--oro)) no-repeat 0 100% / 0 3px var(--papel);
   border: 1px solid var(--borde-campo);
   border-radius: var(--radio);
   font-size: 1.0625rem;
   font-weight: 400;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, background-size 0.45s var(--suave);
 }
+.contact-form label { transition: color 0.2s ease; }
+.contact-form label:focus-within { color: var(--bronce); }
+.contact-form label:focus-within > * { color: var(--texto); }
 .contact-form input::placeholder { color: #6b7488; }
-.contact-form input:focus-visible,
-.contact-form select:focus-visible,
-.contact-form textarea:focus-visible { outline-offset: 1px; border-color: var(--azul); background: var(--blanco); }
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus { outline-offset: 1px; border-color: var(--azul); background-color: var(--blanco); background-size: 100% 3px; }
 .contact-form textarea { resize: vertical; min-height: 8rem; }
 .form-note { font-size: 0.875rem; line-height: 1.55; color: var(--texto-suave); }
 .form-sent, .form-error { display: grid; gap: 12px; }
@@ -1041,8 +1058,15 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   line-height: 1.4;
   color: var(--claro);
 }
-.footer-col a { justify-self: start; text-decoration: none; overflow-wrap: anywhere; transition: color 0.15s ease; }
-.footer-col a:hover { color: var(--oro-claro); }
+.footer-col a {
+  justify-self: start;
+  padding-bottom: 2px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(var(--oro), var(--oro)) no-repeat 0 100% / 0 1px;
+  transition: color 0.15s ease, background-size 0.4s var(--suave);
+}
+.footer-col a:hover { color: var(--claro); background-size: 100% 1px; }
 .footer-bottom {
   margin-top: 56px;
   padding-top: 22px;
@@ -1219,6 +1243,76 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .legal-lista dd { color: var(--texto-suave); }
 .legal-leyenda { margin-top: 1.4em; padding: 20px 24px; background: var(--niebla); border-left: 3px solid var(--oro); font-size: 1rem; line-height: 1.6; }
 
+/* Intro del logo: solo en la portada y solo la primera vez (lo decide el script del <head>).
+   La portada queda pintada debajo; si algo falla, la capa se quita sola. */
+.intro-capa { display: none; }
+html.intro .intro-capa {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background-color: var(--tinta);
+  transition: background-color 0.6s ease, opacity 0.3s ease;
+}
+html.intro.intro-acoplar .intro-capa { background-color: rgba(12, 23, 48, 0); }
+html.intro.intro-saliendo .intro-capa { opacity: 0; }
+html.intro.intro-fin .intro-capa { display: none; }
+.intro-logo {
+  width: min(620px, 80vw, 112vh);
+  height: auto;
+  overflow: visible;
+  transform-origin: 50% 50%;
+  transition: transform 0.62s var(--suave);
+  will-change: transform;
+}
+/* Mientras dura la intro, el logo del encabezado espera y la portada no arranca sus animaciones.
+   Si la intro se salta, el logo del encabezado ya está en su lugar mientras la capa se disuelve. */
+html.intro:not(.intro-fin):not(.intro-saliendo) .site-header .logo-img { visibility: hidden; }
+html.intro:not(.intro-lista) .hero-media img,
+html.intro:not(.intro-lista) .hero-title .linea > span,
+html.intro:not(.intro-lista) .hero-sub,
+html.intro:not(.intro-lista) .hero-cta,
+html.intro:not(.intro-lista) .hero-pie { animation: none; }
+
+/* 1. El libro, solo y grande: las columnas se levantan y las páginas se abren desde el lomo */
+.intro-libro { transform-origin: 371px 87px; animation: intro-asentar 0.62s var(--suave) 1.28s both; }
+.intro-col { transform-box: fill-box; transform-origin: 50% 100%; animation: intro-crecer 0.5s var(--suave) both; }
+.intro-col:nth-of-type(1) { animation-delay: 0.08s; }
+.intro-col:nth-of-type(2) { animation-delay: 0.17s; }
+.intro-col:nth-of-type(3) { animation-delay: 0.26s; }
+.intro-hojas { transform-origin: 318px 168px; animation: intro-crecer 0.45s var(--suave) 0.34s both; }
+/* Cada giro arrastra a las páginas siguientes, así se abren en abanico sin cruzarse.
+   Cada página aparece recién cuando se despega de la anterior. */
+.intro-giro { transform-origin: 318px 168px; }
+.intro-giro--2 { animation: intro-abrir-2 0.52s var(--suave) 0.64s both; }
+.intro-giro--3 { animation: intro-abrir-3 0.52s var(--suave) 0.76s both; }
+.intro-giro--4 { animation: intro-abrir-4 0.52s var(--suave) 0.88s both; }
+/* 2. El libro sube a su lugar y aparece el resto del logo */
+.intro-nombre { animation: intro-aparecer 0.6s var(--suave) 1.5s both; }
+.intro-filete { transform-box: fill-box; animation: intro-trazar 0.55s var(--suave) 1.66s both; }
+.intro-filete--izq { transform-origin: 100% 50%; }
+.intro-filete--der { transform-origin: 0 50%; }
+.intro-cruz { transform-box: fill-box; transform-origin: 50% 50%; animation: intro-cruz 0.5s var(--suave) 1.6s both; }
+.intro-abogados { animation: intro-aparecer 0.6s var(--suave) 1.76s both; }
+@keyframes intro-crecer { from { transform: scaleY(0); } }
+@keyframes intro-abrir-2 { from { opacity: 0; transform: rotate(-23deg); } 22% { opacity: 1; } }
+@keyframes intro-abrir-3 { from { opacity: 0; transform: rotate(-21deg); } 22% { opacity: 1; } }
+@keyframes intro-abrir-4 { from { opacity: 0; transform: rotate(-24deg) scale(0.87); } 22% { opacity: 1; } }
+@keyframes intro-asentar { from { transform: translate(-21px, 117px) scale(2.2); } }
+@keyframes intro-aparecer { from { opacity: 0; transform: translateY(10px); } }
+@keyframes intro-trazar { from { transform: scaleX(0); } }
+@keyframes intro-cruz { from { opacity: 0; transform: rotate(-90deg) scale(0.4); } }
+
+/* Paso entre páginas. El permiso (@view-transition) va en un <style> del <head> de cada página:
+   Chrome lo evalúa al empezar el <body> y, si todavía no llegó esta hoja, cancela el paso. */
+.site-header { view-transition-name: encabezado; }
+.wa-flotante { view-transition-name: whatsapp; }
+::view-transition-old(root) { animation: 0.22s ease both salir-pagina; }
+::view-transition-new(root) { animation: 0.5s var(--suave) both entrar-pagina; }
+@keyframes salir-pagina { to { opacity: 0; } }
+@keyframes entrar-pagina { from { opacity: 0; transform: translateY(14px); } }
+
 /* Movimiento */
 @keyframes subir { from { transform: translateY(108%); } to { transform: none; } }
 @keyframes aparecer { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
@@ -1238,6 +1332,27 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .js-anim .page-head .banda-media img { animation: acercar 7s var(--suave) both; }
 .js-anim .aviso-cookies { animation: aparecer 0.7s var(--suave) 0.9s backwards; }
 
+/* La cita se arma por tiempos: cada salvedad y, enseguida, lo que el abogado hace */
+.js-anim .credo-cita[data-reveal] { opacity: 1; transform: none; }
+.js-anim .credo-cita p > span,
+.js-anim .credo-cita .credo-abre,
+.js-anim .credo-cita .credo-cierra {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s var(--suave), transform 0.9s var(--suave);
+  transition-delay: calc(var(--t, 0) * 1s);
+}
+.js-anim .credo-cita.visto p > span,
+.js-anim .credo-cita.visto .credo-abre,
+.js-anim .credo-cita.visto .credo-cierra { opacity: 1; transform: none; }
+.credo-cita p:nth-child(2) .credo-sin { --t: 0.35; }
+.credo-cita p:nth-child(2) .credo-hace { --t: 0.6; }
+.credo-cita p:nth-child(3) .credo-sin { --t: 0.95; }
+.credo-cita p:nth-child(3) .credo-hace { --t: 1.2; }
+.credo-cita p:nth-child(4) .credo-sin { --t: 1.55; }
+.credo-cita p:nth-child(4) .credo-hace { --t: 1.8; }
+.credo-cita .credo-cierra { --t: 2.3; }
+
 .js-anim [data-reveal] {
   opacity: 0;
   transform: translateY(30px);
@@ -1253,6 +1368,12 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .js-anim [data-reveal="wipe"].visto figcaption { opacity: 1; }
 
 /* Adaptación */
+@media (min-width: 941px) and (max-height: 880px) {
+  .hero-inner { padding-top: calc(var(--header-total) + 20px); padding-bottom: 32px; }
+  .hero-title { font-size: clamp(2.875rem, 11.5vh, 6.5rem); }
+  .hero-sub { margin-top: 20px; }
+  .hero-cta { margin-top: 26px; }
+}
 @media (max-width: 1060px) {
   .nav-desktop { display: none; }
   .menu-toggle { display: flex; }
@@ -1261,6 +1382,7 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 
 @media (max-width: 940px) {
   .lado { grid-template-columns: minmax(0, 1fr); }
+  .faq-intro { position: static; }
   .hero-facts { grid-template-columns: minmax(0, 1fr); padding-block: 14px 18px; }
   .hero-facts li { padding: 7px 0; border-left: 0; }
   .foto-pie--vertical { display: none; }
@@ -1307,6 +1429,8 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 }
 
 @media (max-width: 620px) {
+  :root { --header-h: 100px; }
+  .logo-img { height: 84px; }
   .hero { min-height: max(100svh, 640px); }
   .hero::after { background: linear-gradient(0deg, rgba(12, 23, 48, 0.96) 0%, rgba(12, 23, 48, 0.78) 46%, rgba(12, 23, 48, 0.42) 100%); }
   .hero-media img { object-position: 78% 50%; }
@@ -1345,6 +1469,20 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   .legal-lista > div { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 400px) {
+  .header-actions .btn-sm { padding: 12px; }
+  .header-actions .btn-sm .icon-wa { width: 22px; height: 22px; }
+  .header-actions .btn-etiqueta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 520px) {
   .justificado { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
   .btn-sm { padding: 12px 14px; }
@@ -1355,11 +1493,11 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .testimonios-track { scroll-behavior: auto; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; transition-delay: 0s !important; }
 }
 
 @media print {
   .site-header { position: static; background: var(--tinta); }
-  .wa-flotante, .aviso-cookies, .carousel-controls, .map-frame, .menu-toggle, .skip-link, .progreso { display: none !important; }
+  .intro-capa, .wa-flotante, .aviso-cookies, .carousel-controls, .map-frame, .menu-toggle, .skip-link, .progreso { display: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
