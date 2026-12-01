@@ -353,7 +353,7 @@ function pedirCuadro() {
   requestAnimationFrame(alDesplazar);
 }
 
-/* Intro del logo (solo portada, primera visita). El script del <head> decide si corre y
+/* Intro del logo (solo portada, al abrirla o recargarla). El script del <head> decide si corre y
    cómo termina; acá solo se resuelve el viaje del logo grande hasta su lugar en el encabezado. */
 const introLogo = document.getElementById('introLogo');
 if (introLogo && root.classList.contains('intro') && !root.classList.contains('intro-fin')) {
