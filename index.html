@@ -62,14 +62,14 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="preload" as="image" href="assets/img/fotos/monumento-bandera-amanecer.jpg" media="(min-width: 701px)">
+<link rel="preload" as="image" type="image/avif" href="assets/img/fotos/monumento-bandera-amanecer.avif" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Rosario:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 <script>(function(d){d.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!window.__animLista)d.classList.remove('js-anim')},4000)}})(document.documentElement);['pagereveal','pageswap'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}})})</script>
 <script>(function(d){try{localStorage.removeItem('pa-intro')}catch(e){}try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',interna=document.referrer.indexOf(location.origin+'/')===0;if(d.classList.contains('js-anim')&&!location.hash&&(t==='reload'||(t==='navigate'&&!interna))){try{history.scrollRestoration='manual'}catch(e){}var fin=function(){if(d.classList.contains('intro-fin'))return;d.classList.remove('intro-espera');d.classList.add('intro-lista','intro-fin');try{history.scrollRestoration='auto'}catch(e){}document.dispatchEvent(new CustomEvent('intro:fin'))};var arriba=function(){if(d.classList.contains('intro-fin')||!window.scrollY)return;try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}};document.addEventListener('DOMContentLoaded',arriba);addEventListener('load',arriba);window.__introFin=fin;['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,function(){window.__introSaltar?window.__introSaltar():fin()},{once:true,passive:true})});var arrancar=function(){arriba();window.__introT0=performance.now();setTimeout(fin,4500)};var oculta=function(){return document.prerendering||document.visibilityState!=='visible'};var iniciado=0,reloj;var iniciar=function(){if(iniciado||oculta())return;iniciado=1;clearInterval(reloj);d.classList.remove('intro-espera');window.requestAnimationFrame?requestAnimationFrame(arrancar):arrancar();setTimeout(fin,12000);document.dispatchEvent(new CustomEvent('intro:inicio'))};addEventListener('pageshow',function(e){if(e.persisted)fin()});addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()});d.classList.add('intro');if(oculta()){d.classList.add('intro-espera');document.addEventListener('prerenderingchange',iniciar);document.addEventListener('visibilitychange',iniciar);reloj=setInterval(iniciar,300)}else iniciar()}}catch(e){}})(document.documentElement)</script>
 <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-<link rel="stylesheet" href="assets/css/styles.css?v=33">
+<link rel="stylesheet" href="assets/css/styles.css?v=34">
 </head>
 <body>
 
@@ -222,6 +222,7 @@
 <section id="inicio" class="hero sobre-oscuro" data-seccion="inicio">
   <div class="hero-media" data-parallax="0.16">
     <picture>
+      <source type="image/avif" srcset="assets/img/fotos/monumento-bandera-amanecer.avif">
       <source media="(max-width: 700px)" srcset="assets/img/fotos/monumento-bandera-amanecer-960.jpg">
       <img src="assets/img/fotos/monumento-bandera-amanecer.jpg" alt="" width="1920" height="1280" fetchpriority="high">
     </picture>
@@ -259,11 +260,14 @@
   <div class="wrap estudio-grid">
     <div class="estudio-fotos">
       <figure class="foto foto--historica" data-reveal="wipe">
-        <img src="assets/img/fotos/palacio-justicia-rosario-historico.jpg" alt="Fotografía antigua del Palacio de Justicia de Rosario, un edificio de dos plantas con torre" width="1400" height="1002" loading="lazy" decoding="async">
+        <picture>
+          <source type="image/avif" srcset="assets/img/fotos/palacio-justicia-rosario-historico-960.avif 960w, assets/img/fotos/palacio-justicia-rosario-historico.avif 1400w" sizes="(max-width: 700px) 320px, (max-width: 1100px) 480px, 560px">
+          <img src="assets/img/fotos/palacio-justicia-rosario-historico.jpg" alt="Fotografía antigua del Palacio de Justicia de Rosario, un edificio de dos plantas con torre" width="1400" height="1002" decoding="async">
+        </picture>
         <figcaption>Palacio de Justicia de Rosario en una fotografía de época. Hoy es la Facultad de Derecho de la UNR.</figcaption>
       </figure>
       <figure class="foto foto--sala" data-reveal>
-        <img src="assets/img/estudio-puccinelli.webp" alt="Sala de reuniones del estudio, con una mesa de madera y seis sillones" width="382" height="510" loading="lazy" decoding="async">
+        <img src="assets/img/estudio-puccinelli.webp" alt="Sala de reuniones del estudio, con una mesa de madera y seis sillones" width="382" height="510" decoding="async">
         <figcaption>Sala de reuniones del estudio. Rodríguez 1640, Rosario.</figcaption>
       </figure>
     </div>
@@ -300,7 +304,11 @@
 
 <section class="credo sobre-oscuro" data-seccion="cita">
   <div class="banda-media" data-parallax="0.12">
-    <img src="assets/img/fotos/la-justicia-facultad-derecho.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+    <picture>
+      <source type="image/avif" media="(max-width: 700px)" srcset="assets/img/fotos/la-justicia-facultad-derecho-1280.avif">
+      <source type="image/avif" srcset="assets/img/fotos/la-justicia-facultad-derecho.avif">
+      <img src="assets/img/fotos/la-justicia-facultad-derecho.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async">
+    </picture>
   </div>
   <div class="wrap">
     <blockquote class="credo-cita" data-reveal>
@@ -316,7 +324,11 @@
 
 <section id="areas" class="areas sobre-oscuro" data-seccion="areas">
   <div class="banda-media banda-media--fija">
-    <img src="assets/img/fotos/bolsa-comercio-arcos.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async">
+    <picture>
+      <source type="image/avif" media="(max-width: 700px)" srcset="assets/img/fotos/bolsa-comercio-arcos-1280.avif">
+      <source type="image/avif" srcset="assets/img/fotos/bolsa-comercio-arcos.avif">
+      <img src="assets/img/fotos/bolsa-comercio-arcos.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async">
+    </picture>
   </div>
   <div class="wrap">
     <div class="areas-cabecera">
@@ -395,7 +407,10 @@
 <section class="section porque" data-seccion="como-trabaja">
   <div class="wrap porque-grid">
     <figure class="foto foto--alta" data-reveal="wipe">
-      <img src="assets/img/fotos/facultad-derecho-rosario.jpg" alt="Edificio histórico de dos plantas con torre, sobre una esquina arbolada de Rosario" width="1280" height="853" loading="lazy" decoding="async">
+      <picture>
+        <source type="image/avif" srcset="assets/img/fotos/facultad-derecho-rosario-960.avif 960w, assets/img/fotos/facultad-derecho-rosario.avif 1280w" sizes="(max-width: 700px) 320px, (max-width: 1100px) 480px, 560px">
+        <img src="assets/img/fotos/facultad-derecho-rosario.jpg" alt="Edificio histórico de dos plantas con torre, sobre una esquina arbolada de Rosario" width="1280" height="853" loading="lazy" decoding="async">
+      </picture>
       <figcaption>Ex Palacio de Justicia, hoy Facultad de Derecho de la UNR</figcaption>
     </figure>
     <div class="porque-texto">
@@ -603,7 +618,11 @@
 <section id="contacto" class="contacto" data-seccion="contacto">
   <div class="contacto-banda sobre-oscuro">
     <div class="banda-media" data-parallax="0.12">
-      <img src="assets/img/fotos/rosario-ocaso-parana.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async">
+      <picture>
+        <source type="image/avif" media="(max-width: 700px)" srcset="assets/img/fotos/rosario-ocaso-parana-1280.avif">
+        <source type="image/avif" srcset="assets/img/fotos/rosario-ocaso-parana.avif">
+        <img src="assets/img/fotos/rosario-ocaso-parana.jpg" alt="" width="1920" height="1440" loading="lazy" decoding="async">
+      </picture>
     </div>
     <div class="wrap">
       <h2 class="titulo titulo--grande" data-reveal>Dar el primer paso</h2>
@@ -748,7 +767,7 @@
   <svg class="icon-wa" aria-hidden="true"><use href="#icon-wa"/></svg>
 </a>
 
-<script src="assets/js/main.js?v=33"></script>
-<script src="assets/js/medicion.js?v=33"></script>
+<script src="assets/js/main.js?v=34"></script>
+<script src="assets/js/medicion.js?v=34"></script>
 </body>
 </html>

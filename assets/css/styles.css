@@ -207,6 +207,11 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   will-change: transform;
 }
 .banda-media img { width: 100%; height: 100%; object-fit: cover; }
+/* <picture> elige entre AVIF y JPEG; para el diseño no cuenta, la foto se comporta como hija directa */
+.banda-media picture, .foto picture { display: contents; }
+/* Las fotos de fondo entran con un fundido cuando terminan de cargar, en vez de aparecer de golpe */
+.js-anim .banda-media img { transition: opacity 0.8s ease; }
+.js-anim .banda-media img:not(.cargada) { opacity: 0; }
 .banda-media--fija { inset: 0; }
 .foto-pie {
   position: absolute;

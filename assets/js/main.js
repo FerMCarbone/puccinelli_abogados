@@ -262,18 +262,76 @@ function setupCarousel(trackId, prevId, nextId, dotsId) {
 
 setupCarousel('testimoniosTrack', 'testimoniosPrev', 'testimoniosNext', 'testimoniosDots');
 
-/* Aparición de bloques al entrar en pantalla */
+/* Fotos: avisan cuando están listas para pintarse (cargadas y decodificadas). `forzar` pide la foto
+   ya mismo aunque sea de carga diferida; `tope` evita que una foto que no llega deje algo sin mostrar. */
+const cuandoFotoLista = (img, hacer, { forzar = false, tope = 0 } = {}) => {
+  let hecho = false;
+  const listo = () => {
+    if (hecho) return;
+    hecho = true;
+    hacer();
+  };
+  const decodificar = () => {
+    if (img.decode) img.decode().then(listo, listo);
+    else listo();
+  };
+  if (img.complete) decodificar();
+  else {
+    if (forzar) img.loading = 'eager';
+    img.addEventListener('load', decodificar, { once: true });
+    img.addEventListener('error', listo, { once: true });
+  }
+  if (tope) setTimeout(listo, tope);
+};
+
+/* Las fotos de fondo entran con un fundido al terminar de cargar */
+document.querySelectorAll('.banda-media img').forEach((img) => {
+  cuandoFotoLista(img, () => img.classList.add('cargada'));
+});
+
+/* Aparición de bloques al entrar en pantalla. Un bloque con foto espera a que la foto esté lista:
+   si no, el efecto corre en vacío y la imagen aparece de golpe después. */
 const revelables = [...document.querySelectorAll('[data-reveal]')];
 if (animar && revelables.length) {
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visto');
-        observer.unobserve(entry.target);
-      }
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const foto = el.querySelector('img');
+      const mostrar = () => el.classList.add('visto');
+      if (foto) cuandoFotoLista(foto, mostrar, { forzar: true, tope: 8000 });
+      else mostrar();
+      observer.unobserve(el);
     });
   }, { threshold: 0.14, rootMargin: '0px 0px -7% 0px' });
   revelables.forEach((el) => observer.observe(el));
+}
+
+/* Las fotos de más abajo se piden por adelantado, de a una y cuando el navegador está libre, para
+   que ya estén al llegar con el scroll. No se hace con ahorro de datos ni en conexiones 2G. */
+const conexion = navigator.connection;
+if (!(conexion && (conexion.saveData || /2g/.test(conexion.effectiveType || '')))) {
+  const adelantarFotos = () => {
+    const pendientes = [...document.querySelectorAll('img[loading="lazy"]')];
+    const siguiente = () => {
+      const img = pendientes.shift();
+      if (!img) return;
+      const seguir = () => {
+        if (window.requestIdleCallback) requestIdleCallback(siguiente, { timeout: 1500 });
+        else setTimeout(siguiente, 200);
+      };
+      if (img.complete) {
+        seguir();
+        return;
+      }
+      img.addEventListener('load', seguir, { once: true });
+      img.addEventListener('error', seguir, { once: true });
+      img.loading = 'eager';
+    };
+    siguiente();
+  };
+  if (document.readyState === 'complete') adelantarFotos();
+  else window.addEventListener('load', adelantarFotos, { once: true });
 }
 
 /* Cifras que cuentan hasta su valor */

@@ -4,6 +4,10 @@ Todas las fotos de esta carpeta provienen de Wikimedia Commons. Se descargaron e
 se redimensionaron y se recomprimieron a JPEG. La foto histórica además se recortó para quitar el borde del
 soporte y la inscripción del pie.
 
+Cada foto tiene además copias en AVIF (el mismo nombre con `.avif` y, salvo la de la portada, una más chica
+con el ancho en el nombre) generadas a partir de estos JPEG el 1 de diciembre de 2026. Son las que carga el sitio; el JPEG queda
+como respaldo para navegadores que no leen AVIF. Les corresponden el mismo autor y la misma licencia.
+
 Las fotos con licencia CC BY-SA exigen dos cosas: nombrar al autor con un enlace a la licencia, y que las
 versiones modificadas se compartan con la misma licencia. El sitio cumple lo primero en `creditos.html`
 (enlazada desde el pie de todas las páginas). Si se reemplaza o se quita una foto, hay que actualizar ese
