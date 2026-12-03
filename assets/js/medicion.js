@@ -220,6 +220,14 @@
       medir('formulario_inicio');
     });
   }
+  /* Texto ampliado del estudio en la portada: se mide cuándo alguien lo abre. */
+  const infoEstudio = document.getElementById('infoEstudio');
+  if (infoEstudio) {
+    infoEstudio.addEventListener('toggle', () => {
+      if (infoEstudio.open) medir('leer_mas_estudio', { ubicacion: 'info-estudio' });
+    });
+  }
+
   document.addEventListener('consulta:enviada', () => medir('generate_lead', { medio: 'formulario' }));
   document.addEventListener('consulta:error', () => medir('formulario_error'));
 
