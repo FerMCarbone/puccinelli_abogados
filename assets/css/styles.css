@@ -212,7 +212,6 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 /* Las fotos de fondo entran con un fundido cuando terminan de cargar, en vez de aparecer de golpe */
 .js-anim .banda-media img { transition: opacity 0.8s ease; }
 .js-anim .banda-media img:not(.cargada) { opacity: 0; }
-.banda-media--fija { inset: 0; }
 .foto-pie {
   position: absolute;
   right: var(--margen);
@@ -221,7 +220,6 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   line-height: 1.3;
   color: rgba(248, 245, 238, 0.66);
 }
-.foto-pie--enlinea { position: static; margin-top: 22px; text-align: right; }
 .foto { position: relative; }
 .foto img { width: 100%; }
 .foto figcaption {
@@ -382,6 +380,18 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 }
 
 .header-actions { display: flex; align-items: center; gap: 14px; }
+/* Mientras el botón flotante de WhatsApp está a la vista, el del encabezado se retira y conserva su
+   lugar para que el menú no se corra. Con el menú del celular abierto es al revés: vuelve el del
+   encabezado y se retira el flotante (ver más abajo). Si tiene el foco del teclado, espera a perderlo. */
+.header-actions .btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, opacity 0.25s ease, visibility 0s linear 0s;
+}
+.site-header.con-flotante:not(.menu-abierto) .header-actions .btn:not(:focus-visible) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: transform 0.3s var(--suave), opacity 0.25s ease, visibility 0s linear 0.3s;
+}
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -603,21 +613,18 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   background: var(--blanco);
 }
 
-/* Áreas */
+/* Áreas. Va sobre fondo claro: viene después de la cita, que es oscura, y así la portada mantiene
+   la alternancia de fondos. Lo único oscuro de la sección son las dos tarjetas de la especialidad. */
 .areas {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   padding-block: var(--seccion);
+  background: var(--niebla);
 }
-.areas::after, .credo::after, .contacto-banda::after, .page-head::after {
+.credo::after, .contacto-banda::after, .page-head::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
 }
-.areas::after { background: linear-gradient(180deg, rgba(12, 23, 48, 0.95), rgba(12, 23, 48, 0.86) 45%, rgba(12, 23, 48, 0.93)); }
-.areas .banda-media img { filter: grayscale(0.55); }
 .areas-cabecera {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -625,14 +632,14 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   align-items: end;
   margin-bottom: clamp(40px, 5vw, 68px);
 }
-.areas-cabecera p { max-width: 34em; color: #d5dbe6; }
+.areas-cabecera p { max-width: 34em; color: var(--texto-suave); }
 .areas-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--linea-oscura);
-  border-left: 1px solid var(--linea-oscura);
+  border-top: 1px solid var(--linea);
+  border-left: 1px solid var(--linea);
 }
-.areas-grid li { border-right: 1px solid var(--linea-oscura); border-bottom: 1px solid var(--linea-oscura); }
+.areas-grid li { border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
 .areas-grid a {
   position: relative;
   z-index: 0;
@@ -641,13 +648,14 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   height: 100%;
   min-height: 248px;
   padding: 30px 26px 26px;
-  background: rgba(12, 23, 48, 0.3);
+  background: var(--papel);
   color: inherit;
   text-decoration: none;
   transition: color 0.35s ease, opacity 0.35s ease;
 }
 @media (hover: hover) {
-  .areas-grid:has(a:hover) a:not(:hover) { opacity: 0.5; }
+  /* Atenuado leve: sobre fondo claro, por debajo de 0,9 el texto de las tarjetas pierde el contraste mínimo */
+  .areas-grid:has(a:hover) a:not(:hover):not(:focus-visible) { opacity: 0.9; }
 }
 .areas-grid a::before {
   content: "";
@@ -664,22 +672,26 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   margin-top: 12px;
   font-size: 0.9375rem;
   line-height: 1.55;
-  color: var(--claro-suave);
+  color: var(--texto-suave);
   transition: color 0.35s ease;
 }
-.areas-grid .mas { margin-top: auto; padding-top: 24px; color: var(--oro-claro); transition: color 0.35s ease; }
+.areas-grid .mas { margin-top: auto; padding-top: 24px; color: var(--bronce); transition: color 0.35s ease; }
 .areas-grid a:hover, .areas-grid a:focus-visible { color: var(--tinta); }
 .areas-grid a:hover::before, .areas-grid a:focus-visible::before { transform: scaleY(1); }
+/* Las tarjetas tienen fondo opaco: la enfocada pasa adelante de sus vecinas y el anillo va por dentro */
+.areas-grid a:focus-visible { z-index: 1; outline-color: var(--tinta); outline-offset: -6px; }
 .areas-grid a:hover p, .areas-grid a:focus-visible p,
 .areas-grid a:hover .mas, .areas-grid a:focus-visible .mas { color: var(--tinta); }
-/* Penal y Penal Económico: la especialidad principal, al doble de ancho y con título grande */
+/* Penal y Penal Económico: la especialidad principal, al doble de ancho, en tinta y con título grande.
+   El color va en cada texto y no en el enlace, para no pisar el texto en tinta del relleno dorado. */
 .areas-grid .area--principal { grid-column: span 2; }
 .areas-grid .area--principal a {
   min-height: 300px;
   padding: clamp(36px, 4vw, 52px) clamp(28px, 3.5vw, 48px) 34px;
-  background: rgba(28, 47, 85, 0.62);
+  background: var(--tinta);
   box-shadow: inset 0 3px 0 var(--oro);
 }
+.areas-grid .area--principal .mas { color: var(--oro-claro); }
 .areas-grid .area--principal h3 {
   font-family: var(--f-titulo);
   font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem);
@@ -689,7 +701,7 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 }
 .areas-grid .area--principal p { margin-top: 18px; max-width: 30em; font-size: 1.0625rem; color: #d5dbe6; }
 .areas-grid .area--principal a:hover h3, .areas-grid .area--principal a:focus-visible h3 { color: var(--tinta); }
-.areas-grid .area--consulta h3 { color: var(--oro-claro); transition: color 0.35s ease; }
+.areas-grid .area--consulta h3 { color: var(--bronce); transition: color 0.35s ease; }
 .areas-grid .area--consulta a:hover h3, .areas-grid .area--consulta a:focus-visible h3 { color: var(--tinta); }
 
 /* Cómo trabaja el estudio */
@@ -800,6 +812,13 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .credo::after { background: linear-gradient(90deg, var(--tinta) 0%, var(--tinta) 33%, rgba(12, 23, 48, 0.84) 56%, rgba(12, 23, 48, 0.4) 100%); }
 .credo .banda-media { left: 32%; }
 .credo .banda-media img { object-position: 0% 24%; filter: grayscale(1) contrast(1.15); }
+/* El pie de foto cierra la sección alineado con el borde derecho del contenido */
+.credo .foto-pie {
+  left: var(--margen);
+  right: max(var(--margen), calc((100% - var(--maxw)) / 2));
+  text-align: right;
+  text-wrap: balance;
+}
 .credo-cita {
   max-width: 920px;
   font-family: var(--f-titulo);
@@ -1289,7 +1308,8 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 }
 .wa-flotante .icon-wa { width: 28px; height: 28px; }
 .wa-flotante:hover { background: var(--lino); transform: scale(1.07); }
-.js .wa-flotante:not(.visible) {
+.js .wa-flotante:not(.visible),
+.site-header.menu-abierto ~ .wa-flotante {
   opacity: 0;
   visibility: hidden;
   transform: translateY(24px);
@@ -1619,6 +1639,12 @@ html.intro-espera .intro-logo * { animation-play-state: paused; }
   .creditos-list li { grid-template-columns: minmax(0, 1fr); }
   /* En pantallas angostas el aviso ocupa el ancho: el botón flotante espera a que se cierre */
   .con-aviso .wa-flotante { opacity: 0 !important; visibility: hidden !important; }
+  .con-aviso .site-header.con-flotante:not(.menu-abierto) .header-actions .btn:not(:focus-visible) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 0.25s ease, transform 0.3s var(--suave), visibility 0s linear 0s;
+  }
 }
 
 @media (min-width: 640px) {
