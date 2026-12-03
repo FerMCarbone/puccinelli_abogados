@@ -212,7 +212,8 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 /* Las fotos de fondo entran con un fundido cuando terminan de cargar, en vez de aparecer de golpe */
 .js-anim .banda-media img { transition: opacity 0.8s ease; }
 .js-anim .banda-media img:not(.cargada) { opacity: 0; }
-.banda-media--fija { inset: 0; }
+/* La foto fija no se mueve con el scroll: no necesita una capa propia */
+.banda-media--fija { inset: 0; will-change: auto; }
 .foto-pie {
   position: absolute;
   right: var(--margen);
@@ -769,11 +770,26 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   line-height: 1.45;
 }
 .alcance-detalle { margin-top: 18px; max-width: 30em; color: var(--claro-suave); }
+/* Detrás del texto, el puente Rosario–Victoria. En dos columnas la caja se mide contra la sección
+   (ni la grilla ni .alcance-texto están posicionados). El velo es lo bastante denso para que el párrafo
+   chico lea bien sobre la parte más clara de la foto; llega al azul liso ya debajo del mapa */
+.alcance { position: relative; isolation: isolate; overflow: hidden; }
+.alcance .banda-media { inset: 0 30% 0 0; }
+.alcance .banda-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12, 23, 48, 0.8) 0%, rgba(12, 23, 48, 0.83) 43%, rgba(12, 23, 48, 0.93) 66%, var(--tinta) 86%);
+}
+.alcance .banda-media img { object-position: 30% 50%; filter: grayscale(1) contrast(1.12); }
+/* El pie va abajo a la izquierda, bajo la foto, alineado con el borde del contenido */
+.alcance .foto-pie { left: max(var(--margen), calc((100% - var(--maxw)) / 2)); right: auto; }
 .mapa-alcance {
   position: relative;
   margin: 0;
   aspect-ratio: 1000 / 961.7;
   border: 1px solid var(--linea-oscura);
+  background: var(--tinta); /* tapa el borde de la foto del puente, que sigue debajo del mapa */
 }
 .mapa-alcance svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
 .mapa-reticula { fill: none; stroke: var(--claro); stroke-opacity: 0.07; stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -1656,6 +1672,14 @@ html.intro-espera .intro-logo * { animation-play-state: paused; }
 
   .estudio-grid, .porque-grid, .resenas-grid, .contacto-grid, .equipo .wrap, .alcance-grid { grid-template-columns: minmax(0, 1fr); }
   .mapa-alcance { max-width: 720px; }
+  /* Con el mapa debajo, la foto acompaña solo al texto: sube hasta el borde de la sección, ocupa todo
+     el ancho y se funde hacia abajo hasta el azul liso donde empieza el mapa */
+  .alcance-texto { position: relative; }
+  .alcance .banda-media { inset: calc(-1 * var(--seccion)) calc(-1 * var(--margen)) -40px; }
+  .alcance .banda-media::after { background: linear-gradient(180deg, rgba(12, 23, 48, 0.8) 0%, rgba(12, 23, 48, 0.84) 60%, var(--tinta) 100%); }
+  .alcance .banda-media img { object-position: 18% 50%; }
+  /* Apilado, la foto ocupa todo el ancho: el pie va a la derecha, como en Áreas */
+  .alcance .foto-pie { position: static; margin-top: 22px; text-align: right; }
   .estudio-fotos { max-width: 620px; }
   .areas-cabecera { grid-template-columns: minmax(0, 1fr); }
   .areas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
