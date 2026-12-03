@@ -307,6 +307,28 @@ if (animar && revelables.length) {
   revelables.forEach((el) => observer.observe(el));
 }
 
+/* Mapa de alcance. Los rumbos se trazan desde Rosario cuando buena parte del mapa está a la vista,
+   y al pasar el mouse por un país o por su nombre se resaltan juntos el país, su rumbo y su nombre. */
+const mapaAlcance = document.querySelector('.mapa-alcance');
+if (mapaAlcance) {
+  const marcables = [...mapaAlcance.querySelectorAll('[data-pais]')];
+  const marcar = (pais) => marcables.forEach((el) => el.classList.toggle('activo', el.dataset.pais === pais));
+  mapaAlcance.addEventListener('pointerover', (e) => {
+    const el = e.target.closest('[data-pais]');
+    marcar(el ? el.dataset.pais : null);
+  });
+  mapaAlcance.addEventListener('pointerleave', () => marcar(null));
+
+  if (animar) {
+    const observador = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      mapaAlcance.classList.add('visto');
+      observador.disconnect();
+    }, { threshold: 0.4 });
+    observador.observe(mapaAlcance);
+  }
+}
+
 /* Las fotos de más abajo se piden por adelantado, de a una y cuando el navegador está libre, para
    que ya estén al llegar con el scroll. No se hace con ahorro de datos ni en conexiones 2G. */
 const conexion = navigator.connection;

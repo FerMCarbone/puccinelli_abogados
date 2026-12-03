@@ -710,6 +710,86 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .porque-lista h3 { font-family: var(--f-serif); font-size: 1.4375rem; line-height: 1.25; }
 .porque-lista p { margin-top: 10px; font-size: 1.0625rem; color: var(--texto-suave); }
 
+/* Alcance: una carta con rumbos que salen de Rosario. En Mercator una recta es un rumbo constante.
+   Los nombres de los países son texto HTML sobre el mapa, para que mantengan su tamaño a cualquier ancho. */
+.alcance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 5vw, 88px);
+  align-items: center;
+}
+.alcance-entrada {
+  margin-top: 28px;
+  max-width: 24em;
+  font-family: var(--f-serif);
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.4375rem);
+  line-height: 1.45;
+}
+.alcance-detalle { margin-top: 18px; max-width: 30em; color: var(--claro-suave); }
+.mapa-alcance {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1000 / 961.7;
+  border: 1px solid var(--linea-oscura);
+}
+.mapa-alcance svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.mapa-reticula { fill: none; stroke: var(--claro); stroke-opacity: 0.07; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.mapa-tierra { fill: var(--azul); fill-opacity: 0.5; }
+.mapa-paises path {
+  fill: var(--oro);
+  stroke: var(--tinta);
+  stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.25s ease;
+}
+.mapa-rumbos path {
+  fill: none;
+  stroke: var(--oro-claro);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+.mapa-destinos circle { fill: var(--oro-claro); stroke: var(--tinta); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.mapa-sede circle { fill: var(--lino); }
+.mapa-sede .mapa-sede-anillo { fill: none; stroke: var(--lino); stroke-opacity: 0.75; stroke-width: 1.25; vector-effect: non-scaling-stroke; }
+.mapa-rotulos { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.rotulo,
+.mapa-rosario {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 0 2px var(--tinta), 0 0 5px var(--tinta), 0 0 9px var(--tinta);
+}
+.rotulo {
+  transform: translateY(-50%);
+  font-family: var(--f-serif);
+  font-size: 1.0625rem;
+  color: var(--claro);
+  pointer-events: auto;
+  transition: color 0.25s ease;
+}
+.rotulo--fin { transform: translate(-100%, -50%); }
+.rotulo--centro { transform: translate(-50%, -50%); }
+.mapa-rosario { transform: translate(-50%, 15px); font-size: 0.8125rem; color: var(--lino); }
+/* Al pasar el mouse por un país o su nombre se resaltan juntos el país, su rumbo y su nombre */
+.mapa-paises path.activo { fill: var(--oro-claro); }
+.mapa-rumbos path.activo { stroke: var(--lino); stroke-width: 3.5; }
+.rotulo.activo { color: var(--oro-claro); }
+/* Trazado al entrar en pantalla: del más corto al más largo; cada país aparece cuando llega su rumbo */
+.js-anim .mapa-rumbos path {
+  transition: stroke-dashoffset var(--t, 1s) cubic-bezier(0.55, 0, 0.25, 1) var(--d, 0s), stroke 0.25s ease, stroke-width 0.25s ease;
+}
+.js-anim .mapa-paises path { transition: opacity 0.6s ease var(--llega, 0s), fill 0.25s ease; }
+.js-anim .mapa-destinos circle { transition: opacity 0.4s ease var(--llega, 0s); }
+.js-anim .rotulo { transition: opacity 0.6s ease var(--llega, 0s), color 0.25s ease; }
+.js-anim .mapa-alcance:not(.visto) .mapa-rumbos path { stroke-dashoffset: 1; }
+.js-anim .mapa-alcance:not(.visto) .mapa-paises path:not([data-pais="ar"]),
+.js-anim .mapa-alcance:not(.visto) .mapa-destinos circle,
+.js-anim .mapa-alcance:not(.visto) .rotulo:not([data-pais="ar"]) { opacity: 0; }
+
 /* Credo */
 .credo {
   position: relative;
@@ -942,7 +1022,6 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .faq { background: var(--niebla); }
 .faq-intro { position: sticky; top: 124px; }
 .faq-intro .texto-suave { margin-top: 16px; }
-.faq-list { border-bottom: 1px solid var(--linea); }
 .faq-item { border-top: 1px solid var(--linea); }
 .faq-heading { font: inherit; }
 .faq-question {
@@ -979,16 +1058,8 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .faq-item.open .faq-panel-inner { visibility: visible; transition-delay: 0s; }
 .faq-answer { padding: 0 42px 30px 0; max-width: 38em; color: var(--texto-suave); }
 
-/* Información del estudio: texto largo para buscadores, colapsado con <details> nativo */
-.titulo--medio { font-size: clamp(1.875rem, 1.3rem + 1.8vw, 2.75rem); line-height: 1.1; }
-.info-estudio-intro { position: sticky; top: 124px; }
-.info-estudio-entrada {
-  max-width: 34em;
-  font-family: var(--f-serif);
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  line-height: 1.45;
-}
-.info-estudio-mas { margin-top: 36px; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
+/* Información del estudio: texto largo para buscadores, colapsado con <details> nativo debajo de las preguntas */
+.info-estudio-mas { border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
 .info-estudio-mas > summary {
   display: flex;
   align-items: center;
@@ -1018,6 +1089,7 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .info-estudio-texto { max-width: 38em; padding: 8px 0 44px; color: var(--texto-suave); }
 .info-estudio-texto > * + * { margin-top: 18px; }
 .info-estudio-texto p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
+.info-estudio-texto > h3:first-child { margin-top: 10px; font-size: 1.625rem; line-height: 1.2; }
 .info-estudio-texto h3 {
   margin-top: 46px;
   font-family: var(--f-serif);
@@ -1526,12 +1598,13 @@ html.intro-espera .intro-logo * { animation-play-state: paused; }
 
 @media (max-width: 940px) {
   .lado { grid-template-columns: minmax(0, 1fr); }
-  .faq-intro, .info-estudio-intro { position: static; }
+  .faq-intro { position: static; }
   .hero-facts { grid-template-columns: minmax(0, 1fr); padding-block: 14px 18px; }
   .hero-facts li { padding: 7px 0; border-left: 0; }
   .foto-pie--vertical { display: none; }
 
-  .estudio-grid, .porque-grid, .resenas-grid, .contacto-grid, .equipo .wrap { grid-template-columns: minmax(0, 1fr); }
+  .estudio-grid, .porque-grid, .resenas-grid, .contacto-grid, .equipo .wrap, .alcance-grid { grid-template-columns: minmax(0, 1fr); }
+  .mapa-alcance { max-width: 720px; }
   .estudio-fotos { max-width: 620px; }
   .areas-cabecera { grid-template-columns: minmax(0, 1fr); }
   .areas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1588,6 +1661,10 @@ html.intro-espera .intro-logo * { animation-play-state: paused; }
   .areas-grid .area--principal { grid-column: auto; }
   .areas-grid .area--principal a { min-height: 0; padding: 36px 24px 30px; }
   .porque-lista { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .rotulo { font-size: 0.8125rem; }
+  .mapa-rosario { font-size: 0.75rem; transform: translate(-50%, 10px); }
+  .mapa-rumbos path { stroke-width: 3; }
+  .mapa-rumbos path.activo { stroke-width: 5; }
 
   .team-grid { grid-template-columns: minmax(0, 1fr); gap: 0; border-bottom: 1px solid var(--linea); }
   .team-member {

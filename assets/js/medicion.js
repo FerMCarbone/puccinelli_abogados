@@ -224,7 +224,7 @@
   const infoEstudio = document.getElementById('infoEstudio');
   if (infoEstudio) {
     infoEstudio.addEventListener('toggle', () => {
-      if (infoEstudio.open) medir('leer_mas_estudio', { ubicacion: 'info-estudio' });
+      if (infoEstudio.open) medir('leer_mas_estudio', { ubicacion: 'preguntas' });
     });
   }
 
