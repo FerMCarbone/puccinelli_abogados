@@ -321,12 +321,26 @@ if (mapaAlcance) {
 
   if (animar) {
     const observador = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
+      if (!entries[entries.length - 1].isIntersecting) return;
       mapaAlcance.classList.add('visto');
       observador.disconnect();
     }, { threshold: 0.4 });
     observador.observe(mapaAlcance);
   }
+}
+
+/* Áreas: la línea de oro que la separa de la cita se traza una vez, cuando la unión entra en pantalla.
+   También si la página se abre ya pasada la sección (recarga a mitad de página o enlace a #contacto). */
+const areasSeccion = document.getElementById('areas');
+if (animar && areasSeccion) {
+  const observador = new IntersectionObserver((entries) => {
+    /* Si llegan varios avisos juntos (página cargando), vale el último: es el estado actual */
+    const entrada = entries[entries.length - 1];
+    if (!entrada.isIntersecting && entrada.boundingClientRect.top > 0) return;
+    areasSeccion.classList.add('filete-trazado');
+    observador.disconnect();
+  }, { rootMargin: '0px 0px -12% 0px' });
+  observador.observe(areasSeccion);
 }
 
 /* Las fotos de más abajo se piden por adelantado, de a una y cuando el navegador está libre, para
