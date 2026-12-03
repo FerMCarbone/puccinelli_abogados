@@ -102,7 +102,7 @@
 <script>(function(d){d.classList.add('js');if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-anim');setTimeout(function(){if(!window.__animLista)d.classList.remove('js-anim')},4000)}})(document.documentElement);['pagereveal','pageswap'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){p&&p.catch(function(){})})}})})</script>
 <script>(function(d){try{localStorage.removeItem('pa-intro')}catch(e){}try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',interna=document.referrer.indexOf(location.origin+'/')===0;if(d.classList.contains('js-anim')&&!location.hash&&(t==='reload'||(t==='navigate'&&!interna))){try{history.scrollRestoration='manual'}catch(e){}var fin=function(){if(d.classList.contains('intro-fin'))return;d.classList.remove('intro-espera');d.classList.add('intro-lista','intro-fin');try{history.scrollRestoration='auto'}catch(e){}document.dispatchEvent(new CustomEvent('intro:fin'))};var arriba=function(){if(d.classList.contains('intro-fin')||!window.scrollY)return;try{window.scrollTo({top:0,left:0,behavior:'instant'})}catch(e){window.scrollTo(0,0)}};document.addEventListener('DOMContentLoaded',arriba);addEventListener('load',arriba);window.__introFin=fin;['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,function(){window.__introSaltar?window.__introSaltar():fin()},{once:true,passive:true})});var arrancar=function(){arriba();window.__introT0=performance.now();setTimeout(fin,4500)};var oculta=function(){return document.prerendering||document.visibilityState!=='visible'};var iniciado=0,reloj;var iniciar=function(){if(iniciado||oculta())return;iniciado=1;clearInterval(reloj);d.classList.remove('intro-espera');window.requestAnimationFrame?requestAnimationFrame(arrancar):arrancar();setTimeout(fin,12000);document.dispatchEvent(new CustomEvent('intro:inicio'))};addEventListener('pageshow',function(e){if(e.persisted)fin()});addEventListener('pagereveal',function(e){if(e.viewTransition)e.viewTransition.skipTransition()});d.classList.add('intro');if(oculta()){d.classList.add('intro-espera');document.addEventListener('prerenderingchange',iniciar);document.addEventListener('visibilitychange',iniciar);reloj=setInterval(iniciar,300)}else iniciar()}}catch(e){}})(document.documentElement)</script>
 <style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
-<link rel="stylesheet" href="assets/css/styles.css?v=36">
+<link rel="stylesheet" href="assets/css/styles.css?v=37">
 </head>
 <body>
 
@@ -355,14 +355,7 @@
   <p class="foto-pie">La Justicia, en el frente de la Facultad de Derecho de la UNR</p>
 </section>
 
-<section id="areas" class="areas sobre-oscuro" data-seccion="areas">
-  <div class="banda-media banda-media--fija">
-    <picture>
-      <source type="image/avif" media="(max-width: 700px)" srcset="assets/img/fotos/bolsa-comercio-arcos-1280.avif">
-      <source type="image/avif" srcset="assets/img/fotos/bolsa-comercio-arcos.avif">
-      <img src="assets/img/fotos/bolsa-comercio-arcos.jpg" alt="" width="1600" height="1066" loading="lazy" decoding="async">
-    </picture>
-  </div>
+<section id="areas" class="areas" data-seccion="areas">
   <div class="wrap">
     <div class="areas-cabecera">
       <h2 class="titulo" data-reveal>Áreas de atención</h2>
@@ -440,7 +433,6 @@
         </a>
       </li>
     </ul>
-    <p class="foto-pie foto-pie--enlinea">Interior de la Bolsa de Comercio de Rosario</p>
   </div>
 </section>
 
@@ -937,7 +929,7 @@
   <svg class="icon-wa" aria-hidden="true"><use href="#icon-wa"/></svg>
 </a>
 
-<script src="assets/js/main.js?v=36"></script>
-<script src="assets/js/medicion.js?v=36"></script>
+<script src="assets/js/main.js?v=37"></script>
+<script src="assets/js/medicion.js?v=37"></script>
 </body>
 </html>

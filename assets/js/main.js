@@ -407,6 +407,8 @@ function alDesplazar() {
       if (r.top < vh * 0.55 && r.bottom > vh * 0.4) visible = false;
     }
     waFlotante.classList.toggle('visible', visible);
+    /* Con el botón flotante a la vista, el WhatsApp del encabezado se retira: nunca hay dos */
+    if (header) header.classList.toggle('con-flotante', visible);
   }
 
   if (paralajes.length && window.innerWidth > 760) {
