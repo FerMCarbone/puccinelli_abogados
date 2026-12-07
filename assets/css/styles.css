@@ -743,7 +743,8 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   gap: clamp(40px, 6vw, 104px);
   align-items: center;
 }
-.foto--alta img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 62% 50%; }
+/* El edificio es ancho: en escritorio va en cuadrado y se corre a la izquierda para que entren las palmeras */
+.foto--cuadrada img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 40% 50%; }
 .porque-lista {
   margin-top: clamp(36px, 4vw, 56px);
   display: grid;
@@ -786,6 +787,7 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .alcance .foto-pie { left: max(var(--margen), calc((100% - var(--maxw)) / 2)); right: auto; }
 .mapa-alcance {
   position: relative;
+  container-type: inline-size; /* los rótulos se achican con el mapa en pantallas angostas */
   margin: 0;
   aspect-ratio: 1000 / 961.7;
   border: 1px solid var(--linea-oscura);
@@ -935,6 +937,19 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
 .team-role { margin-top: 8px; font-size: 1.0313rem; line-height: 1.5; color: var(--texto-suave); }
 
 /* Reseñas */
+/* El monumento a San Martín va a la izquierda, detrás del resumen, y se funde con el azul antes de las
+   tarjetas: las reseñas quedan sobre fondo liso. Es el espejo de la cita, que tiene la foto a la derecha */
+.resenas { position: relative; isolation: isolate; overflow: hidden; }
+.resenas::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(12, 23, 48, 0.7) 0%, rgba(12, 23, 48, 0.8) 24%, rgba(12, 23, 48, 0.93) 36%, var(--tinta) 46%);
+}
+.resenas .banda-media { right: 52%; }
+.resenas .banda-media img { object-position: 60% 30%; filter: grayscale(1) contrast(1.15); }
+.resenas .foto-pie { left: max(var(--margen), calc((100% - var(--maxw)) / 2)); right: auto; }
 .resenas-grid {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
@@ -1684,8 +1699,8 @@ html.intro-espera .intro-logo * { animation-play-state: paused; }
   .areas-cabecera { grid-template-columns: minmax(0, 1fr); }
   .areas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .areas-grid .area--principal a { min-height: 280px; }
-  .foto--alta { max-width: 620px; }
-  .foto--alta img { aspect-ratio: 16 / 10; }
+  .foto--cuadrada { max-width: 620px; }
+  .foto--cuadrada img { aspect-ratio: 16 / 10; }
   .proceso-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; padding-top: 0; }
   .proceso-list::before, .proceso-list::after { display: none; }
   .proceso-list li { padding-top: 22px; border-top: 2px solid var(--oro); opacity: 1 !important; }
@@ -1719,6 +1734,10 @@ html.intro-espera .intro-logo * { animation-play-state: paused; }
   .credo .banda-media { left: 0; }
   .credo .banda-media img { object-position: 50% 20%; }
   .credo::after { background: linear-gradient(0deg, rgba(12, 23, 48, 0.94), rgba(12, 23, 48, 0.82)); }
+  /* En una columna la foto ocupa toda la sección y el velo se cierra hacia las tarjetas */
+  .resenas .banda-media { right: 0; }
+  .resenas .banda-media img { object-position: 58% 30%; }
+  .resenas::after { background: linear-gradient(180deg, rgba(12, 23, 48, 0.72) 0%, rgba(12, 23, 48, 0.84) 34%, rgba(12, 23, 48, 0.96) 52%, var(--tinta) 64%); }
 
   .area-fila { grid-template-columns: minmax(0, 1fr); padding: 30px 8px 32px; }
   .area-fila .mas, .area-temas { grid-column: 1; }
@@ -1742,8 +1761,8 @@ html.intro-espera .intro-logo * { animation-play-state: paused; }
   .areas-grid .area--principal { grid-column: auto; }
   .areas-grid .area--principal a { min-height: 0; padding: 36px 24px 30px; }
   .porque-lista { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-  .rotulo { font-size: 0.8125rem; }
-  .mapa-rosario { font-size: 0.75rem; transform: translate(-50%, 10px); }
+  .rotulo { font-size: 0.8125rem; font-size: clamp(0.6875rem, 3.5cqi, 0.8125rem); }
+  .mapa-rosario { font-size: 0.75rem; font-size: clamp(0.625rem, 3.2cqi, 0.75rem); transform: translate(-50%, 10px); }
   .mapa-rumbos path { stroke-width: 3; }
   .mapa-rumbos path.activo { stroke-width: 5; }
 
