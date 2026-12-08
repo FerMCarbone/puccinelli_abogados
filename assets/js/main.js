@@ -370,6 +370,19 @@ if (!(conexion && (conexion.saveData || /2g/.test(conexion.effectiveType || ''))
   else window.addEventListener('load', adelantarFotos, { once: true });
 }
 
+/* Los años de trayectoria se cuentan desde la fundación (data-desde, AAAA-MM-DD), así la cifra
+   suma uno cada aniversario sin tocar el HTML. El número escrito en el HTML queda para quien no corre JS */
+document.querySelectorAll('[data-desde]').forEach((el) => {
+  const [anio, mes, dia] = el.dataset.desde.split('-').map(Number);
+  const hoy = new Date();
+  const yaCumplio = hoy.getMonth() + 1 > mes || (hoy.getMonth() + 1 === mes && hoy.getDate() >= dia);
+  const anios = hoy.getFullYear() - anio - (yaCumplio ? 0 : 1);
+  if (anios > 0) {
+    el.dataset.contar = String(anios);
+    el.textContent = String(anios);
+  }
+});
+
 /* Cifras que cuentan hasta su valor */
 const cifras = [...document.querySelectorAll('[data-contar]')];
 if (animar && cifras.length) {

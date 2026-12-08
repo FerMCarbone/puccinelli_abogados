@@ -601,7 +601,7 @@ a:hover > .mas svg, a.mas:hover svg { transform: translateX(8px); }
   font-variant-numeric: lining-nums tabular-nums;
 }
 .cifra-signo { font-size: 0.6em; vertical-align: 0.34em; margin-right: 0.04em; }
-.cifras dd { margin-top: 8px; font-size: 0.9688rem; line-height: 1.4; color: var(--texto-suave); }
+.cifras dd { margin-top: 8px; font-size: 0.9688rem; line-height: 1.4; color: var(--texto-suave); text-wrap: balance; }
 .valores {
   margin-top: 36px;
   display: flex;
